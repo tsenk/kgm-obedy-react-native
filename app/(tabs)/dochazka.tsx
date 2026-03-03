@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, View } from '@/components/Themed';
+import { ProfileSwitcher } from '@/components/ProfileSwitcher';
 import { format, startOfWeek, addDays } from 'date-fns';
 import { cs } from 'date-fns/locale';
 
@@ -24,8 +25,9 @@ export default function TabDochazkaScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['left', 'right', 'bottom']}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.subHeader}>
+        <ProfileSwitcher />
         <View style={styles.navRow}>
           <Pressable 
             hitSlop={20}
@@ -96,7 +98,7 @@ export default function TabDochazkaScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f3f4f6' },
-  subHeader: { backgroundColor: '#2563eb', paddingVertical: 12, paddingHorizontal: 16 },
+  subHeader: { backgroundColor: '#2563eb', padding: 16 },
   navRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'transparent' },
   navTitle: { color: '#fff', fontWeight: '600', fontSize: 14 },
   navArrow: { color: '#fff', fontSize: 18, padding: 5 },
